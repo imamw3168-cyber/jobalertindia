@@ -54,8 +54,8 @@ footer{text-align:center;background:#123c70;color:white;padding:20px;margin-top:
 let filter="All";
 
 let jobList=[
-{title:"Railway Recruitment",type:"Government",location:"All India",qualification:"10th / 12th Pass",link:"https://www.rrbapply.gov.in/"},
-{title:"SSC Recruitment",type:"Government",location:"All India",qualification:"10th / 12th / Graduate",link:"https://ssc.gov.in/"},
+{title:"Railway Recruitment",type:"Government",location:"All India",qualification:"10th / 12th Pass",link:"https://www.rrbapply.gov.in/"},notificationLink:"https://www.rrbapply.gov.in/"
+{title:"SSC Recruitment",type:"Government",location:"All India",qualification:"10th / 12th / Graduate",link:"https://ssc.gov.in/",notificationLink:"https://ssc.gov.in/"},
 {title:"India Post Jobs",type:"Government",location:"All India",qualification:"10th Pass",link:"https://indiapost.gov.in/"},
 {title:"Bank Recruitment",type:"Government",location:"All India",qualification:"Graduate",link:"https://ibps.in/"},
 {title:"Amazon Jobs",type:"Private",location:"All India",qualification:"10th / 12th Pass",link:"https://www.amazon.jobs/"},
@@ -77,8 +77,12 @@ result.map(job=>`
 <p>Category: ${job.type}</p>
 <p>Location: ${job.location}</p>
 <p>Qualification: ${job.qualification}</p>
+<p>Post Date: ${job.postDate || "Check official notice"}</p>
+<p>Last Date: ${job.lastDate || "Check official notice"}</p>
 <a class="apply" href="${job.link}" target="_blank">Apply Now →</a>
-</div>`).join(""):"<p style='padding:15px'>No jobs found.</p>";
+${job.notificationLink ? `<a class="apply" href="${job.notificationLink}" target="_blank" style="background:#1263a5">Official Notification →</a>` : ""}
+</div>
+`).join(""):"<p style='padding:15px'>No jobs found.</p>";
 }
 showJobs();
 </script>
