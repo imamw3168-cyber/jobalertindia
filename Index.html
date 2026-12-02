@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Alert India</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#222}
+header{background:#123c70;color:white;text-align:center;padding:25px 10px}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+.search{padding:15px}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.tabs{display:flex;gap:8px;padding:0 15px}
+button{padding:11px;border:0;border-radius:7px;background:#1263a5;color:white;cursor:pointer}
+.tabs button{flex:1}
+h2{padding:0 15px;color:#123c70}
+.job{background:white;margin:12px 15px;padding:16px;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.job h3{margin:0 0 10px;color:#174b80}
+.job p{margin:6px 0;font-size:14px}
+.apply{display:inline-block;margin-top:10px;background:#16834b;color:white;padding:10px 18px;text-decoration:none;border-radius:6px}
+footer{text-align:center;background:#123c70;color:white;padding:20px;margin-top:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇮🇳 Job Alert India</h1>
+<p>Find Your Dream Job | अपनी पसंद की नौकरी खोजें</p>
+</header>
+
+<div class="search">
+<input id="search" type="text" placeholder="Search Jobs / नौकरी खोजें..." oninput="showJobs()">
+</div>
+
+<div class="tabs">
+<button onclick="filter='All';showJobs()">All Jobs</button>
+<button onclick="filter='Government';showJobs()">Government</button>
+<button onclick="filter='Private';showJobs()">Private</button>
+</div>
+
+<h2>Latest Jobs / नई नौकरियां</h2>
+<div id="jobs"></div>
+
+<footer>
+<h3>Job Alert India</h3>
+<p>आपकी नौकरी, हमारा लक्ष्य!</p>
+<p>Hindi + English Job Portal</p>
+</footer>
+
+<script>
+let filter="All";
+
+let jobList=[
+{title:"Railway Recruitment",type:"Government",location:"All India",qualification:"10th / 12th Pass",link:"https://www.rrbapply.gov.in/"},
+{title:"SSC Recruitment",type:"Government",location:"All India",qualification:"10th / 12th / Graduate",link:"https://ssc.gov.in/"},
+{title:"India Post Jobs",type:"Government",location:"All India",qualification:"10th Pass",link:"https://indiapost.gov.in/"},
+{title:"Bank Recruitment",type:"Government",location:"All India",qualification:"Graduate",link:"https://ibps.in/"},
+{title:"Amazon Jobs",type:"Private",location:"All India",qualification:"10th / 12th Pass",link:"https://www.amazon.jobs/"},
+{title:"Flipkart Jobs",type:"Private",location:"All India",qualification:"10th / 12th Pass",link:"https://www.flipkartcareers.com/"}
+];
+
+function showJobs(){
+let search=document.getElementById("search").value.toLowerCase();
+let result=jobList.filter(job=>
+(filter==="All"||job.type===filter)&&
+(job.title.toLowerCase().includes(search)||
+job.location.toLowerCase().includes(search)||
+job.qualification.toLowerCase().includes(search))
+);
+document.getElementById("jobs").innerHTML=result.length?
+result.map(job=>`
+<div class="job">
+<h3>${job.title}</h3>
+<p>Category: ${job.type}</p>
+<p>Location: ${job.location}</p>
+<p>Qualification: ${job.qualification}</p>
+<a class="apply" href="${job.link}" target="_blank">Apply Now →</a>
+</div>`).join(""):"<p style='padding:15px'>No jobs found.</p>";
+}
+showJobs();
+</script>
+
+</body>
+</html>
