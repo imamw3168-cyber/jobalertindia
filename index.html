@@ -3,50 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Alert India</title>
-
+<title>Job Alert India | Latest Jobs</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f5fa;color:#222}
-header{background:linear-gradient(120deg,#0645a5,#0879e8);color:white;text-align:center;padding:30px 15px}
-header h1{margin:0 0 10px;font-size:30px}
-.search{padding:18px;max-width:700px;margin:auto}
-input{width:100%;padding:15px;border:1px solid #ddd;border-radius:9px;font-size:16px}
-.heading{text-align:center;color:#0755b8}
-.container{max-width:750px;margin:auto;padding:15px}
-.job{background:white;padding:20px;margin-bottom:16px;border-radius:12px;box-shadow:0 3px 12px #00000012}
-.job h3{color:#0755b8;margin-top:0}
-.job p{line-height:1.5}
-.apply{display:inline-block;background:#078b45;color:white;padding:12px 20px;border-radius:7px;text-decoration:none;font-weight:bold}
-#status{text-align:center;padding:15px}
-footer{background:#073c88;color:white;text-align:center;padding:22px;margin-top:25px}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17243a}
+header{background:#102e55;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#65b7ff}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{background:linear-gradient(120deg,#102e55,#176bc4);color:white;text-align:center;padding:55px 6% 65px}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{color:#dbeaff}
+.searchbox{max-width:850px;margin:28px auto 0;background:white;padding:9px;border-radius:12px;display:flex;gap:8px;flex-wrap:wrap}
+.searchbox input{flex:1;min-width:130px;border:0;padding:15px;font-size:15px;outline:none}
+button{background:#1474db;color:white;border:0;border-radius:8px;padding:14px 22px;font-weight:bold;cursor:pointer}
+section{padding:35px 6%}
+.section-title{font-size:24px;margin:0 0 20px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.category{background:white;padding:20px 12px;text-align:center;border-radius:12px;box-shadow:0 3px 12px #0000000b;cursor:pointer}
+.emoji{font-size:28px}
+.category h3{font-size:15px;margin:10px 0 0}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:17px}
+.job{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 15px #0000000b;border:1px solid #e9edf4}
+.job h3{color:#125cb0;margin:0 0 12px;font-size:19px}
+.job p{color:#52627a;font-size:14px;line-height:1.6;margin:7px 0}
+.salary{font-size:17px;font-weight:bold;color:#14804b!important}
+.apply{display:inline-block;text-decoration:none;background:#1269ca;color:white;padding:11px 18px;border-radius:7px;margin-top:12px;font-size:14px}
+.status{text-align:center;color:#52627a;padding:20px}
+.about{background:white;border-radius:12px;padding:24px;line-height:1.8}
+footer{background:#102e55;color:white;text-align:center;padding:28px 15px;margin-top:20px}
+footer p{color:#c7d9f0;font-size:13px}
+@media(max-width:600px){
+.hero{padding:40px 5%}
+.hero h1{font-size:28px}
+header{justify-content:center;text-align:center}
+nav{width:100%;text-align:center}
+nav a{margin:0 5px}
+}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>Job Alert India</h1>
-<p>भारत की नई नौकरियां | Latest Jobs in India</p>
+<div class="logo">JOB ALERT <span>INDIA</span></div>
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#latest">Latest Jobs</a>
+<a href="#about">About</a>
+</nav>
 </header>
 
-<div class="search">
-<input id="search" placeholder="Search Job, Company, Location..." oninput="searchJobs()">
+<div class="hero">
+<h1>Find Your Dream Job</h1>
+<p>भारत में अपनी पसंद की नौकरी खोजें। सही नौकरी, सही अवसर!</p>
+<div class="searchbox">
+<input id="keyword" placeholder="Job title या Company">
+<input id="place" placeholder="City / Location">
+<button id="searchBtn">Search Jobs</button>
+</div>
 </div>
 
-<h2 class="heading">Latest Jobs</h2>
+<section id="categories">
+<h2 class="section-title">Popular Categories</h2>
+<div class="categories">
+<div class="category" data-category="picker packer"><div class="emoji">📦</div><h3>Picker Packer</h3></div>
+<div class="category" data-category="warehouse"><div class="emoji">🏭</div><h3>Warehouse</h3></div>
+<div class="category" data-category="telecaller"><div class="emoji">🎧</div><h3>Telecaller</h3></div>
+<div class="category" data-category="delivery"><div class="emoji">🚚</div><h3>Delivery</h3></div>
+<div class="category" data-category="office"><div class="emoji">💼</div><h3>Office Jobs</h3></div>
+<div class="category" data-category="sales"><div class="emoji">🛍️</div><h3>Sales Jobs</h3></div>
+</div>
+</section>
 
-<div id="status">Loading Jobs...</div>
-<div class="container" id="jobs"></div>
+<section id="latest">
+<h2 class="section-title">Latest Jobs</h2>
+<div id="status" class="status">Loading jobs...</div>
+<div class="jobs" id="jobs"></div>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Job Alert India</h2>
+<div class="about">
+Job Alert India पर आप अलग-अलग कंपनियों की नौकरी की जानकारी खोज सकते हैं। हमारा उद्देश्य नौकरी खोजने वालों तक सही जानकारी पहुँचाना है।
+</div>
+</section>
 
 <footer>
-<h3>Job Alert India</h3>
-<p>Find Your Dream Job</p>
+<h3>JOB ALERT INDIA</h3>
+<p>Find Your Dream Job | Latest Job Updates</p>
 <p>© 2026 Job Alert India</p>
 </footer>
 
 <script type="module">
-
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
@@ -65,91 +114,93 @@ measurementId:"G-7GBYRNP5KN"
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
-
 let allJobs=[];
 
-async function loadJobs(){
-const status=document.getElementById("status");
-
-try{
-const snapshot=await getDocs(collection(db,"jobs"));
-
-allJobs=snapshot.docs.map(doc=>doc.data());
-
-if(allJobs.length===0){
-status.textContent="अभी कोई नौकरी उपलब्ध नहीं है।";
-return;
-}
-
-status.textContent=allJobs.length+" Jobs Available";
-displayJobs(allJobs);
-
-}catch(error){
-console.error(error);
-status.textContent="Jobs लोड नहीं हुईं। Firebase Rules चेक करें।";
-}
-}
-
-function displayJobs(list){
-const container=document.getElementById("jobs");
-container.innerHTML="";
-
-list.forEach(job=>{
-const card=document.createElement("div");
+function createCard(job){
+const card=document.createElement("article");
 card.className="job";
 
 const title=document.createElement("h3");
 title.textContent=job.title||"Job Vacancy";
 
 const company=document.createElement("p");
-company.textContent="Company: "+(job.company||"Not mentioned");
+company.textContent="🏢 Company: "+(job.company||"Not mentioned");
 
 const location=document.createElement("p");
-location.textContent="Location: "+(job.location||"India");
+location.textContent="📍 Location: "+(job.location||"India");
 
 const salary=document.createElement("p");
-salary.textContent="Salary: "+(job.salary||"Not mentioned");
+salary.className="salary";
+salary.textContent="💰 Salary: "+(job.salary||"Not mentioned");
 
 const description=document.createElement("p");
-description.textContent=job.description||"";
+description.textContent=job.description||"Contact employer for job details.";
 
 const link=document.createElement("a");
 link.className="apply";
 link.textContent="Apply Now";
+let url="https://www.ncs.gov.in/";
 
-const url=job.applyLink||"https://www.ncs.gov.in/";
 try{
-const parsed=new URL(url);
-if(parsed.protocol==="https:"||parsed.protocol==="http:"){
-link.href=parsed.href;
-}else{
-link.href="https://www.ncs.gov.in/";
-}
-}catch(e){
-link.href="https://www.ncs.gov.in/";
-}
+const parsed=new URL(job.applyLink||url);
+if(parsed.protocol==="https:"||parsed.protocol==="http:")url=parsed.href;
+}catch(e){}
 
+link.href=url;
 link.target="_blank";
 link.rel="noopener noreferrer";
 
 card.append(title,company,location,salary,description,link);
-container.appendChild(card);
-});
+return card;
 }
 
-window.searchJobs=function(){
-const value=document.getElementById("search").value.toLowerCase();
+function displayJobs(list){
+const container=document.getElementById("jobs");
+container.innerHTML="";
+list.forEach(job=>container.appendChild(createCard(job)));
+document.getElementById("status").textContent=
+list.length?list.length+" Jobs Available":"कोई नौकरी नहीं मिली।";
+}
+
+function searchJobs(){
+const keyword=document.getElementById("keyword").value.toLowerCase().trim();
+const place=document.getElementById("place").value.toLowerCase().trim();
 
 const filtered=allJobs.filter(job=>{
-return [job.title,job.company,job.location]
-.some(item=>String(item||"").toLowerCase().includes(value));
+const matchesKeyword=[job.title,job.company,job.description]
+.some(x=>String(x||"").toLowerCase().includes(keyword));
+const matchesPlace=String(job.location||"").toLowerCase().includes(place);
+return matchesKeyword&&matchesPlace;
+});
+displayJobs(filtered);
+}
+
+document.getElementById("searchBtn").addEventListener("click",searchJobs);
+document.getElementById("keyword").addEventListener("input",searchJobs);
+document.getElementById("place").addEventListener("input",searchJobs);
+
+document.querySelectorAll(".category").forEach(item=>{
+item.addEventListener("click",()=>{
+document.getElementById("keyword").value=item.dataset.category;
+searchJobs();
+document.getElementById("latest").scrollIntoView({behavior:"smooth"});
+});
 });
 
-displayJobs(filtered);
-};
+async function loadJobs(){
+const status=document.getElementById("status");
+try{
+const snapshot=await getDocs(collection(db,"jobs"));
+allJobs=snapshot.docs.map(doc=>doc.data());
+displayJobs(allJobs);
+}catch(error){
+console.error(error);
+status.textContent="Jobs load nahi hui. Firebase Rules check karein.";
+}
+}
 
 loadJobs();
-
 </script>
+
 </body>
 </html>
