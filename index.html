@@ -5,143 +5,152 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Job Alert India</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f5f9;color:#222}
-header{background:#123c70;color:white;text-align:center;padding:25px 10px}
-header h1{margin:0;font-size:27px}
-header p{margin-bottom:0}
-.search{padding:15px}
-input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-.tabs{display:flex;gap:8px;padding:0 15px}
-button{padding:11px;border:0;border-radius:7px;background:#1263a5;color:white;cursor:pointer}
-.tabs button{flex:1}
-h2{padding:0 15px;color:#123c70}
-.job{background:white;margin:12px 15px;padding:16px;border-radius:10px;box-shadow:0 2px 8px #ddd}
-.job h3{margin:0 0 10px;color:#174b80}
-.job p{margin:6px 0;font-size:14px}
-.apply{display:inline-block;margin-top:10px;background:#16834b;color:white;padding:10px 18px;text-decoration:none;border-radius:6px}
-footer{text-align:center;background:#123c70;color:white;padding:20px;margin-top:25px}
+body{margin:0;font-family:Arial;background:#f2f5fa;color:#222}
+header{background:linear-gradient(120deg,#0645a5,#0879e8);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0 0 10px;font-size:30px}
+.search{padding:18px;max-width:700px;margin:auto}
+input{width:100%;padding:15px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+.heading{text-align:center;color:#0755b8}
+.container{max-width:750px;margin:auto;padding:15px}
+.job{background:white;padding:20px;margin-bottom:16px;border-radius:12px;box-shadow:0 3px 12px #00000012}
+.job h3{color:#0755b8;margin-top:0}
+.job p{line-height:1.5}
+.apply{display:inline-block;background:#078b45;color:white;padding:12px 20px;border-radius:7px;text-decoration:none;font-weight:bold}
+#status{text-align:center;padding:15px}
+footer{background:#073c88;color:white;text-align:center;padding:22px;margin-top:25px}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🇮🇳 Job Alert India</h1>
-<p>Find Your Dream Job | अपनी पसंद की नौकरी खोजें</p>
+<h1>Job Alert India</h1>
+<p>भारत की नई नौकरियां | Latest Jobs in India</p>
 </header>
 
 <div class="search">
-<input id="search" type="text" placeholder="Search Jobs / नौकरी खोजें..." oninput="showJobs()">
+<input id="search" placeholder="Search Job, Company, Location..." oninput="searchJobs()">
 </div>
 
-<div class="tabs">
-<button onclick="filter='All';showJobs()">All Jobs</button>
-<button onclick="filter='Government';showJobs()">Government</button>
-<button onclick="filter='Private';showJobs()">Private</button>
-</div>
+<h2 class="heading">Latest Jobs</h2>
 
-<h2>Latest Jobs / नई नौकरियां</h2>
-<div id="jobs"></div>
+<div id="status">Loading Jobs...</div>
+<div class="container" id="jobs"></div>
 
 <footer>
 <h3>Job Alert India</h3>
-<p>आपकी नौकरी, हमारा लक्ष्य!</p>
-<p>Hindi + English Job Portal</p>
+<p>Find Your Dream Job</p>
+<p>© 2026 Job Alert India</p>
 </footer>
 
-<script>
-let filter="All";
+<script type="module">
 
-let jobList=[
-{title:"Railway Recruitment",type:"Government",location:"All India",qualification:"10th / 12th Pass",link:"https://www.rrbapply.gov.in/"},notificationLink:"https://www.rrbapply.gov.in/"
-{title:"SSC Recruitment",type:"Government",location:"All India",qualification:"10th / 12th / Graduate",link:"https://ssc.gov.in/",notificationLink:"https://ssc.gov.in/"},
-{title:"India Post Jobs",type:"Government",location:"All India",qualification:"10th Pass",link:"https://indiapost.gov.in/"},
-{title:"Bank Recruitment",type:"Government",location:"All India",qualification:"Graduate",link:"https://ibps.in/"},
-{title:"Amazon Jobs",type:"Private",location:"All India",qualification:"10th / 12th Pass",link:"https://www.amazon.jobs/"},
-{title:"Flipkart Jobs",type:"Private",location:"All India",qualification:"10th / 12th Pass",link:"https://www.flipkartcareers.com/"}
-];
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-function showJobs(){
-let search=document.getElementById("search").value.toLowerCase();
-let result=jobList.filter(job=>
-(filter==="All"||job.type===filter)&&
-(job.title.toLowerCase().includes(search)||
-job.location.toLowerCase().includes(search)||
-job.qualification.toLowerCase().includes(search))
-);
-document.getElementById("jobs").innerHTML=result.length?
-result.map(job=>`
-<div class="job">
-<h3>${job.title}</h3>
-<p>Category: ${job.type}</p>
-<p>Location: ${job.location}</p>
-<p>Qualification: ${job.qualification}</p>
-<p>Post Date: ${job.postDate || "Check official notice"}</p>
-<p>Last Date: ${job.lastDate || "Check official notice"}</p>
-<a class="apply" href="${job.link}" target="_blank">Apply Now →</a>
-${job.notificationLink ? `<a class="apply" href="${job.notificationLink}" target="_blank" style="background:#1263a5">Official Notification →</a>` : ""}
-</div>
-`).join(""):"<p style='padding:15px'>No jobs found.</p>";
+import {getFirestore,collection,getDocs}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyCFE18WVHNwsG530dlLUa1mBIm82KWCh9Q",
+authDomain:"job-alert-india-47e81.firebaseapp.com",
+projectId:"job-alert-india-47e81",
+storageBucket:"job-alert-india-47e81.firebasestorage.app",
+messagingSenderId:"512892227647",
+appId:"1:512892227647:web:4c0bb6efe99388b29ee88a",
+measurementId:"G-7GBYRNP5KN"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+let allJobs=[];
+
+async function loadJobs(){
+const status=document.getElementById("status");
+
+try{
+const snapshot=await getDocs(collection(db,"jobs"));
+
+allJobs=snapshot.docs.map(doc=>doc.data());
+
+if(allJobs.length===0){
+status.textContent="अभी कोई नौकरी उपलब्ध नहीं है।";
+return;
 }
-showJobs();
+
+status.textContent=allJobs.length+" Jobs Available";
+displayJobs(allJobs);
+
+}catch(error){
+console.error(error);
+status.textContent="Jobs लोड नहीं हुईं। Firebase Rules चेक करें।";
+}
+}
+
+function displayJobs(list){
+const container=document.getElementById("jobs");
+container.innerHTML="";
+
+list.forEach(job=>{
+const card=document.createElement("div");
+card.className="job";
+
+const title=document.createElement("h3");
+title.textContent=job.title||"Job Vacancy";
+
+const company=document.createElement("p");
+company.textContent="Company: "+(job.company||"Not mentioned");
+
+const location=document.createElement("p");
+location.textContent="Location: "+(job.location||"India");
+
+const salary=document.createElement("p");
+salary.textContent="Salary: "+(job.salary||"Not mentioned");
+
+const description=document.createElement("p");
+description.textContent=job.description||"";
+
+const link=document.createElement("a");
+link.className="apply";
+link.textContent="Apply Now";
+
+const url=job.applyLink||"https://www.ncs.gov.in/";
+try{
+const parsed=new URL(url);
+if(parsed.protocol==="https:"||parsed.protocol==="http:"){
+link.href=parsed.href;
+}else{
+link.href="https://www.ncs.gov.in/";
+}
+}catch(e){
+link.href="https://www.ncs.gov.in/";
+}
+
+link.target="_blank";
+link.rel="noopener noreferrer";
+
+card.append(title,company,location,salary,description,link);
+container.appendChild(card);
+});
+}
+
+window.searchJobs=function(){
+const value=document.getElementById("search").value.toLowerCase();
+
+const filtered=allJobs.filter(job=>{
+return [job.title,job.company,job.location]
+.some(item=>String(item||"").toLowerCase().includes(value));
+});
+
+displayJobs(filtered);
+};
+
+loadJobs();
+
 </script>
-<div class="category-section">
-<h2>📥 Admit Card</h2>
-<div class="job">
-<h3>Latest Admit Card</h3>
-<p>Download your latest examination admit card.</p>
-<a class="apply" href="https://ssc.gov.in/" target="_blank">Download Admit Card →</a>
-</div>
-</div>
-
-<div class="category-section">
-<h2>🏆 Results</h2>
-<div class="job">
-<h3>Latest Exam Results</h3>
-<p>Check your latest examination results.</p>
-<a class="apply" href="https://ssc.gov.in/" target="_blank">Check Result →</a>
-</div>
-</div>
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyCFE18WVHNwsG530dlLUa1mBIm82KWCh9Q",
-  authDomain: "job-alert-india-47e81.firebaseapp.com",
-  databaseURL: "https://job-alert-india-47e81-default-rtdb.firebaseio.com",
-  projectId: "job-alert-india-47e81",
-  storageBucket: "job-alert-india-47e81.firebasestorage.app",
-  messagingSenderId: "512892227647",
-  appId: "1:512892227647:web:4c0bb6efe99388b29ee88a",
-  measurementId: "G-7GBYRNP5KN"
-};
-
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyCFE18WVHNwsG530dlLUa1mBIm82KWCh9Q",
-  authDomain: "job-alert-india-47e81.firebaseapp.com",
-  databaseURL: "https://job-alert-india-47e81-default-rtdb.firebaseio.com",
-  projectId: "job-alert-india-47e81",
-  storageBucket: "job-alert-india-47e81.firebasestorage.app",
-  messagingSenderId: "512892227647",
-  appId: "1:512892227647:web:4c0bb6efe99388b29ee88a",
-  measurementId: "G-7GBYRNP5KN"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app;</body>
+</body>
 </html>
