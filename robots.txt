@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://imamw3168-cyber.github.io/jobalertindia/sitemap.xml
