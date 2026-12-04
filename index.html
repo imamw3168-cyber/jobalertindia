@@ -1,11 +1,34 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="fdKANMNT35xZP9vhTJyAtrIIX0SBdkdOJccqzvSs1rw" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Alert India | Latest Jobs in India</title>
-<meta name="description" content="Find private jobs in India including Picker Packer, Warehouse, Telecaller and more.">
+
+<meta name="google-site-verification" content="fdKANMNT35xZP9vhTJyAtrIIX0SBdkdOJccqzvSs1rw">
+
+<title>Job Alert India - Latest Government & Private Jobs in India</title>
+
+<meta name="description" content="Find latest Government Jobs, Private Jobs, Picker Packer, Warehouse, Telecaller, Delivery and Work From Home Jobs in India. नौकरी की जानकारी हिंदी और English में।">
+
+<meta name="keywords" content="Job Alert India, Latest Jobs India, Private Jobs, Government Jobs, Picker Packer Jobs, Warehouse Jobs, Telecaller Jobs, Delivery Jobs, Work From Home Jobs">
+
+<meta name="author" content="Job Alert India">
+<meta name="robots" content="index, follow">
+<meta name="language" content="English, Hindi">
+<meta name="theme-color" content="#102b52">
+
+<link rel="canonical" href="https://imamw3168-cyber.github.io/jobalertindia/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Job Alert India - Latest Jobs in India">
+<meta property="og:description" content="Find latest private and government job opportunities across India.">
+<meta property="og:url" content="https://imamw3168-cyber.github.io/jobalertindia/">
+<meta property="og:site_name" content="Job Alert India">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Job Alert India - Latest Jobs">
+<meta name="twitter:description" content="Find latest jobs across India.">
 
 <style>
 *{box-sizing:border-box}
@@ -100,18 +123,9 @@ footer a{color:#ffcf66;text-decoration:none;margin:0 5px}
 <div class="container">
 
  <div class="stats">
-  <div class="stat">
-   <strong id="totalJobs">0</strong>
-   <span>Available Jobs</span>
-  </div>
-  <div class="stat">
-   <strong>All India</strong>
-   <span>Job Locations</span>
-  </div>
-  <div class="stat">
-   <strong>Free</strong>
-   <span>Job Search</span>
-  </div>
+  <div class="stat"><strong id="totalJobs">0</strong><span>Available Jobs</span></div>
+  <div class="stat"><strong>All India</strong><span>Job Locations</span></div>
+  <div class="stat"><strong>Free</strong><span>Job Search</span></div>
  </div>
 
  <section id="jobs">
@@ -155,19 +169,14 @@ footer a{color:#ffcf66;text-decoration:none;margin:0 5px}
   <div class="info-section">
    <h3>1. जानकारी का उपयोग</h3>
    <p>हमारी वेबसाइट का उद्देश्य नौकरी से जुड़ी जानकारी उपलब्ध कराना है।</p>
-
    <h3>2. व्यक्तिगत जानकारी</h3>
    <p>सामान्य नौकरी खोजने के लिए वेबसाइट आपसे पासवर्ड या बैंक जानकारी नहीं माँगती। Admin Login केवल वेबसाइट के अधिकृत Admin के लिए है।</p>
-
    <h3>3. Third Party Links</h3>
    <p>हमारी वेबसाइट पर अन्य कंपनियों की वेबसाइट के Apply Links हो सकते हैं। उन वेबसाइटों की अपनी Privacy Policy और नियम होते हैं।</p>
-
    <h3>4. Cookies और सेवाएँ</h3>
    <p>वेबसाइट Firebase जैसी सेवाओं का उपयोग नौकरी की जानकारी दिखाने और Admin Login के लिए करती है। भविष्य में अन्य सेवाएँ जोड़ी जा सकती हैं।</p>
-
    <h3>5. नौकरी की जानकारी</h3>
    <p>आवेदन करने से पहले कंपनी की आधिकारिक वेबसाइट पर नौकरी, वेतन और पात्रता की पुष्टि जरूर करें।</p>
-
    <h3>6. Policy में बदलाव</h3>
    <p>हम आवश्यकता के अनुसार इस Privacy Policy को अपडेट कर सकते हैं।</p>
   </div>
@@ -192,7 +201,6 @@ footer a{color:#ffcf66;text-decoration:none;margin:0 5px}
     <input id="jobTitle" placeholder="Job Title" required>
     <input id="company" placeholder="Company Name" required>
     <input id="location" placeholder="Job Location" required>
-
     <select id="category">
      <option value="Picker Packer">Picker Packer</option>
      <option value="Warehouse">Warehouse</option>
@@ -200,21 +208,18 @@ footer a{color:#ffcf66;text-decoration:none;margin:0 5px}
      <option value="Hotel & Restaurant">Hotel & Restaurant</option>
      <option value="All India Private Jobs">All India Private Jobs</option>
     </select>
-
     <input id="salary" placeholder="Salary">
     <textarea id="description" placeholder="Job Description" rows="4" required></textarea>
     <input id="applyLink" type="url" placeholder="Apply Link (https://...)">
     <button type="submit" id="saveButton">Add Job</button>
     <button type="button" onclick="resetJobForm()">Clear</button>
    </form>
-
    <p id="adminMessage" class="note"></p>
    <h3>Manage Jobs</h3>
    <div id="manageJobs"></div>
    <button onclick="logout()">Logout</button>
   </div>
  </section>
-
 </div>
 
 <footer>
@@ -289,23 +294,19 @@ async function loadJobs(){
 
 function displayJobs(jobs){
  jobList.replaceChildren();
-
  if(!jobs.length){
   jobList.innerHTML='<div class="empty">अभी कोई नौकरी उपलब्ध नहीं है।</div>';
   return;
  }
-
  jobs.forEach(job=>{
   const card=document.createElement("div");
   card.className="job";
-
   makeText("span",job.category||"Latest Job",card).className="tag";
   makeText("h3",job.title||"Job",card);
   makeText("p","🏢 Company: "+(job.company||"-"),card);
   makeText("p","📍 Location: "+(job.location||"-"),card);
   makeText("p","💰 Salary: "+(job.salary||"Not mentioned"),card);
   makeText("p",job.description||"",card);
-
   if(job.applyLink){
    try{
     const url=new URL(job.applyLink);
@@ -326,24 +327,17 @@ function displayJobs(jobs){
 
 function showFilteredJobs(){
  const term=document.getElementById("searchInput").value.toLowerCase().trim();
-
  const filtered=allJobs.filter(job=>{
   const categoryMatch=activeCategory==="All"||
    (job.category||"").toLowerCase()===activeCategory.toLowerCase();
-
   const searchMatch=[job.title,job.company,job.location,job.description,job.category]
    .some(value=>String(value||"").toLowerCase().includes(term));
-
   return categoryMatch&&searchMatch;
  });
-
  displayJobs(filtered);
 }
 
-window.searchJobs=function(){
- showFilteredJobs();
-};
-
+window.searchJobs=function(){showFilteredJobs();};
 document.getElementById("searchInput").addEventListener("input",showFilteredJobs);
 
 window.filterCategory=function(category,button){
@@ -386,7 +380,6 @@ onAuthStateChanged(auth,async user=>{
 
 document.getElementById("jobForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
  if(!isAdmin||!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
   alert("Admin login required.");
   return;
@@ -420,7 +413,6 @@ document.getElementById("jobForm").addEventListener("submit",async e=>{
    await addDoc(jobsRef,{...jobData,createdAt:serverTimestamp()});
    adminMessage.textContent="New job successfully added!";
   }
-
   resetJobForm();
   await loadJobs();
  }catch(error){
@@ -430,7 +422,6 @@ document.getElementById("jobForm").addEventListener("submit",async e=>{
 
 function displayManageJobs(){
  manageJobs.replaceChildren();
-
  allJobs.forEach(job=>{
   const card=document.createElement("div");
   card.className="manage-card";
@@ -438,7 +429,6 @@ function displayManageJobs(){
 
   const edit=document.createElement("button");
   edit.textContent="Edit";
-
   edit.onclick=()=>{
    editingId=job.id;
    document.getElementById("jobTitle").value=job.title||"";
@@ -451,16 +441,13 @@ function displayManageJobs(){
    document.getElementById("saveButton").textContent="Update Job";
    document.getElementById("jobForm").scrollIntoView({behavior:"smooth"});
   };
-
   card.appendChild(edit);
 
   const del=document.createElement("button");
   del.textContent="Delete";
   del.style.background="#c0392b";
-
   del.onclick=async()=>{
    if(!isAdmin)return;
-
    if(confirm("Kya aap ye job delete karna chahte hain?")){
     try{
      await deleteDoc(doc(db,"jobs",job.id));
@@ -471,7 +458,6 @@ function displayManageJobs(){
     }
    }
   };
-
   card.appendChild(del);
   manageJobs.appendChild(card);
  });
@@ -490,6 +476,5 @@ window.logout=async function(){
 
 loadJobs();
 </script>
-
 </body>
 </html>
