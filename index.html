@@ -1,203 +1,346 @@
+
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Alert India | Latest Jobs</title>
+<title>Job Alert India</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17243a}
-header{background:#102e55;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:22px;font-weight:bold}
-.logo span{color:#65b7ff}
-nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
-.hero{background:linear-gradient(120deg,#102e55,#176bc4);color:white;text-align:center;padding:55px 6% 65px}
-.hero h1{font-size:36px;margin:0 0 12px}
-.hero p{color:#dbeaff}
-.searchbox{max-width:850px;margin:28px auto 0;background:white;padding:9px;border-radius:12px;display:flex;gap:8px;flex-wrap:wrap}
-.searchbox input{flex:1;min-width:130px;border:0;padding:15px;font-size:15px;outline:none}
-button{background:#1474db;color:white;border:0;border-radius:8px;padding:14px 22px;font-weight:bold;cursor:pointer}
-section{padding:35px 6%}
-.section-title{font-size:24px;margin:0 0 20px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-.category{background:white;padding:20px 12px;text-align:center;border-radius:12px;box-shadow:0 3px 12px #0000000b;cursor:pointer}
-.emoji{font-size:28px}
-.category h3{font-size:15px;margin:10px 0 0}
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:17px}
-.job{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 15px #0000000b;border:1px solid #e9edf4}
-.job h3{color:#125cb0;margin:0 0 12px;font-size:19px}
-.job p{color:#52627a;font-size:14px;line-height:1.6;margin:7px 0}
-.salary{font-size:17px;font-weight:bold;color:#14804b!important}
-.apply{display:inline-block;text-decoration:none;background:#1269ca;color:white;padding:11px 18px;border-radius:7px;margin-top:12px;font-size:14px}
-.status{text-align:center;color:#52627a;padding:20px}
-.about{background:white;border-radius:12px;padding:24px;line-height:1.8}
-footer{background:#102e55;color:white;text-align:center;padding:28px 15px;margin-top:20px}
-footer p{color:#c7d9f0;font-size:13px}
-@media(max-width:600px){
-.hero{padding:40px 5%}
-.hero h1{font-size:28px}
-header{justify-content:center;text-align:center}
-nav{width:100%;text-align:center}
-nav a{margin:0 5px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17233b}
+header{background:#102c59;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0;color:#dce8ff}
+nav{background:white;padding:13px;text-align:center;box-shadow:0 2px 8px #ddd}
+nav a{color:#173b72;text-decoration:none;margin:0 12px;font-weight:bold}
+.container{max-width:950px;margin:22px auto;padding:0 14px}
+.hero{background:#1557a5;color:white;padding:28px 18px;border-radius:14px;text-align:center}
+.hero h2{margin:0 0 10px}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4e0;border-radius:8px}
+button{padding:11px 17px;border:0;border-radius:8px;background:#1765bd;color:white;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{opacity:.9}
+.search{display:flex;gap:8px;margin-top:18px}
+.search input{margin:0;background:white}
+.section-title{margin:28px 0 14px}
+.job{background:white;padding:17px;margin:12px 0;border-radius:12px;box-shadow:0 3px 12px #dfe5ee}
+.job h3{margin:0 0 10px;color:#1557a5}
+.job p{margin:7px 0;line-height:1.5}
+.tag{display:inline-block;background:#e7f1ff;color:#1557a5;padding:5px 9px;border-radius:20px;font-size:13px}
+.apply{display:inline-block;margin-top:10px;background:#16834a;color:white;padding:10px 15px;border-radius:7px;text-decoration:none}
+#admin{background:white;padding:18px;border-radius:12px;margin-top:30px;box-shadow:0 3px 12px #dfe5ee}
+.hidden{display:none}
+.note{color:#66758b;font-size:14px}
+footer{text-align:center;background:#102c59;color:white;padding:20px;margin-top:35px}
+@media(max-width:500px){.search{display:block}.search input{margin-bottom:8px}.search button{width:100%;margin:0}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">JOB ALERT <span>INDIA</span></div>
-<nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#latest">Latest Jobs</a>
-<a href="#about">About</a>
-</nav>
+<h1>🇮🇳 Job Alert India</h1>
+<p>Find Your Dream Job | अपनी पसंद की नौकरी खोजें</p>
 </header>
 
-<div class="hero">
-<h1>Find Your Dream Job</h1>
-<p>भारत में अपनी पसंद की नौकरी खोजें। सही नौकरी, सही अवसर!</p>
-<div class="searchbox">
-<input id="keyword" placeholder="Job title या Company">
-<input id="place" placeholder="City / Location">
-<button id="searchBtn">Search Jobs</button>
-</div>
-</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#jobs">Latest Jobs</a>
+<a href="#admin">Admin</a>
+</nav>
 
-<section id="categories">
-<h2 class="section-title">Popular Categories</h2>
-<div class="categories">
-<div class="category" data-category="picker packer"><div class="emoji">📦</div><h3>Picker Packer</h3></div>
-<div class="category" data-category="warehouse"><div class="emoji">🏭</div><h3>Warehouse</h3></div>
-<div class="category" data-category="telecaller"><div class="emoji">🎧</div><h3>Telecaller</h3></div>
-<div class="category" data-category="delivery"><div class="emoji">🚚</div><h3>Delivery</h3></div>
-<div class="category" data-category="office"><div class="emoji">💼</div><h3>Office Jobs</h3></div>
-<div class="category" data-category="sales"><div class="emoji">🛍️</div><h3>Sales Jobs</h3></div>
+<div class="container">
+
+<section class="hero" id="home">
+<h2>Find Your Next Job</h2>
+<p>Latest Jobs in India – Private & Other Opportunities</p>
+<div class="search">
+<input id="searchInput" placeholder="Job title, company or location">
+<button onclick="searchJobs()">Search Jobs</button>
 </div>
 </section>
 
-<section id="latest">
-<h2 class="section-title">Latest Jobs</h2>
-<div id="status" class="status">Loading jobs...</div>
-<div class="jobs" id="jobs"></div>
+<section id="jobs">
+<h2 class="section-title">Latest Jobs / नई नौकरियाँ</h2>
+<div id="jobList">Loading jobs...</div>
 </section>
 
-<section id="about">
-<h2 class="section-title">About Job Alert India</h2>
-<div class="about">
-Job Alert India पर आप अलग-अलग कंपनियों की नौकरी की जानकारी खोज सकते हैं। हमारा उद्देश्य नौकरी खोजने वालों तक सही जानकारी पहुँचाना है।
+<section id="admin">
+<h2>🔐 Admin Panel</h2>
+<p class="note">केवल Admin ही नौकरी जोड़ या बदल सकता है।</p>
+
+<div id="loginBox">
+<h3>Admin Login</h3>
+<form id="loginForm">
+<input type="email" id="email" placeholder="Admin Email" required>
+<input type="password" id="password" placeholder="Admin Password" required>
+<button type="submit">Login</button>
+</form>
+</div>
+
+<div id="adminPanel" class="hidden">
+<h3>Add / Edit Job</h3>
+<form id="jobForm">
+<input id="jobTitle" placeholder="Job Title" required>
+<input id="company" placeholder="Company Name" required>
+<input id="location" placeholder="Job Location" required>
+<input id="salary" placeholder="Salary">
+<textarea id="description" placeholder="Job Description" rows="4" required></textarea>
+<input id="applyLink" type="url" placeholder="Apply Link (optional, https://...)">
+<button type="submit" id="saveButton">Add Job</button>
+<button type="button" onclick="resetJobForm()">Clear</button>
+</form>
+<p id="adminMessage" class="note"></p>
+<h3>Manage Jobs</h3>
+<div id="manageJobs"></div>
+<button onclick="logout()">Logout</button>
 </div>
 </section>
+
+</div>
 
 <footer>
-<h3>JOB ALERT INDIA</h3>
-<p>Find Your Dream Job | Latest Job Updates</p>
-<p>© 2026 Job Alert India</p>
+<p>© 2026 Job Alert India | All Rights Reserved</p>
+<p>Find Jobs • Build Your Career</p>
 </footer>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-import {getFirestore,collection,getDocs}
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {
+ getFirestore, collection, getDocs, addDoc,
+ updateDoc, deleteDoc, doc, serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyCFE18WVHNwsG530dlLUa1mBIm82KWCh9Q",
-authDomain:"job-alert-india-47e81.firebaseapp.com",
-projectId:"job-alert-india-47e81",
-storageBucket:"job-alert-india-47e81.firebasestorage.app",
-messagingSenderId:"512892227647",
-appId:"1:512892227647:web:4c0bb6efe99388b29ee88a",
-measurementId:"G-7GBYRNP5KN"
+import {
+ getAuth, signInWithEmailAndPassword,
+ onAuthStateChanged, signOut
+} from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+ apiKey: "AIzaSyCFE18WVHNwsG530dlLUa1mBIm82KWCh9Q",
+ authDomain: "job-alert-india-47e81.firebaseapp.com",
+ databaseURL: "https://job-alert-india-47e81-default-rtdb.firebaseio.com",
+ projectId: "job-alert-india-47e81",
+ storageBucket: "job-alert-india-47e81.firebasestorage.app",
+ messagingSenderId: "512892227647",
+ appId: "1:512892227647:web:4c0bb6efe99388b29ee88a",
+ measurementId: "G-7GBYRNP5KN"
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-let allJobs=[];
+const ADMIN_UID = "mEwDqjNFYPXVmzGQNsyJvF0s9tD3";
 
-function createCard(job){
-const card=document.createElement("article");
-card.className="job";
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
 
-const title=document.createElement("h3");
-title.textContent=job.title||"Job Vacancy";
+const jobsRef = collection(db, "jobs");
 
-const company=document.createElement("p");
-company.textContent="🏢 Company: "+(job.company||"Not mentioned");
+let allJobs = [];
+let editingId = null;
+let isAdmin = false;
 
-const location=document.createElement("p");
-location.textContent="📍 Location: "+(job.location||"India");
+const jobList = document.getElementById("jobList");
+const manageJobs = document.getElementById("manageJobs");
+const adminMessage = document.getElementById("adminMessage");
 
-const salary=document.createElement("p");
-salary.className="salary";
-salary.textContent="💰 Salary: "+(job.salary||"Not mentioned");
-
-const description=document.createElement("p");
-description.textContent=job.description||"Contact employer for job details.";
-
-const link=document.createElement("a");
-link.className="apply";
-link.textContent="Apply Now";
-let url="https://www.ncs.gov.in/";
-
-try{
-const parsed=new URL(job.applyLink||url);
-if(parsed.protocol==="https:"||parsed.protocol==="http:")url=parsed.href;
-}catch(e){}
-
-link.href=url;
-link.target="_blank";
-link.rel="noopener noreferrer";
-
-card.append(title,company,location,salary,description,link);
-return card;
+// Safe text helper
+function makeText(tag, text, parent) {
+ const el = document.createElement(tag);
+ el.textContent = text || "";
+ parent.appendChild(el);
+ return el;
 }
 
-function displayJobs(list){
-const container=document.getElementById("jobs");
-container.innerHTML="";
-list.forEach(job=>container.appendChild(createCard(job)));
-document.getElementById("status").textContent=
-list.length?list.length+" Jobs Available":"कोई नौकरी नहीं मिली।";
+// Load public jobs
+async function loadJobs() {
+ jobList.textContent = "Loading jobs...";
+ try {
+  const snapshot = await getDocs(jobsRef);
+  allJobs = snapshot.docs.map(d => ({id:d.id, ...d.data()}));
+  displayJobs(allJobs);
+  if (isAdmin) displayManageJobs();
+ } catch(error) {
+  console.error(error);
+  jobList.textContent = "Jobs load nahi ho paaye. Firebase Rules check karein.";
+ }
 }
 
-function searchJobs(){
-const keyword=document.getElementById("keyword").value.toLowerCase().trim();
-const place=document.getElementById("place").value.toLowerCase().trim();
+function displayJobs(jobs) {
+ jobList.replaceChildren();
 
-const filtered=allJobs.filter(job=>{
-const matchesKeyword=[job.title,job.company,job.description]
-.some(x=>String(x||"").toLowerCase().includes(keyword));
-const matchesPlace=String(job.location||"").toLowerCase().includes(place);
-return matchesKeyword&&matchesPlace;
+ if (!jobs.length) {
+  makeText("p", "Abhi koi job available nahi hai.", jobList);
+  return;
+ }
+
+ jobs.forEach(job => {
+  const card = document.createElement("div");
+  card.className = "job";
+  makeText("h3", job.title || "Job", card);
+  makeText("p", "Company: " + (job.company || "-"), card);
+  makeText("p", "Location: " + (job.location || "-"), card);
+  makeText("p", "Salary: " + (job.salary || "Not mentioned"), card);
+  makeText("p", job.description || "", card);
+
+  if (job.applyLink) {
+   try {
+    const url = new URL(job.applyLink);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+     const a = document.createElement("a");
+     a.href = url.href;
+     a.target = "_blank";
+     a.rel = "noopener noreferrer";
+     a.className = "apply";
+     a.textContent = "Apply Now";
+     card.appendChild(a);
+    }
+   } catch(e) {}
+  }
+  jobList.appendChild(card);
+ });
+}
+
+window.searchJobs = function() {
+ const term = document.getElementById("searchInput").value.toLowerCase().trim();
+ const filtered = allJobs.filter(job =>
+  [job.title, job.company, job.location, job.description]
+   .some(value => String(value || "").toLowerCase().includes(term))
+ );
+ displayJobs(filtered);
+};
+
+// Admin login
+document.getElementById("loginForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ try {
+  await signInWithEmailAndPassword(auth, email, password);
+  adminMessage.textContent = "Login successful!";
+ } catch(error) {
+  alert("Login nahi hua: " + error.message);
+ }
 });
-displayJobs(filtered);
-}
 
-document.getElementById("searchBtn").addEventListener("click",searchJobs);
-document.getElementById("keyword").addEventListener("input",searchJobs);
-document.getElementById("place").addEventListener("input",searchJobs);
-
-document.querySelectorAll(".category").forEach(item=>{
-item.addEventListener("click",()=>{
-document.getElementById("keyword").value=item.dataset.category;
-searchJobs();
-document.getElementById("latest").scrollIntoView({behavior:"smooth"});
+// Check admin account
+onAuthStateChanged(auth, async user => {
+ if (user && user.uid === ADMIN_UID) {
+  isAdmin = true;
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+  await loadJobs();
+ } else {
+  isAdmin = false;
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("adminPanel").classList.add("hidden");
+  if (user) {
+   alert("Is account ko Admin permission nahi hai.");
+   await signOut(auth);
+  }
+ }
 });
+
+// Add or update job
+document.getElementById("jobForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ if (!isAdmin || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+  alert("Admin login required.");
+  return;
+ }
+
+ const title = document.getElementById("jobTitle").value.trim();
+ const company = document.getElementById("company").value.trim();
+ const location = document.getElementById("location").value.trim();
+ const salary = document.getElementById("salary").value.trim();
+ const description = document.getElementById("description").value.trim();
+ const applyLink = document.getElementById("applyLink").value.trim();
+
+ if (applyLink) {
+  try {
+   const url = new URL(applyLink);
+   if (!["https:", "http:"].includes(url.protocol)) throw new Error();
+  } catch(error) {
+   alert("Sahi Apply Link daliye (https:// se shuru hone wala).");
+   return;
+  }
+ }
+
+ const jobData = {title, company, location, salary, description, applyLink};
+
+ try {
+  if (editingId) {
+   await updateDoc(doc(db, "jobs", editingId), jobData);
+   adminMessage.textContent = "Job successfully updated!";
+  } else {
+   await addDoc(jobsRef, {...jobData, createdAt:serverTimestamp()});
+   adminMessage.textContent = "New job successfully added!";
+  }
+  resetJobForm();
+  await loadJobs();
+ } catch(error) {
+  alert("Save error: " + error.message);
+ }
 });
 
-async function loadJobs(){
-const status=document.getElementById("status");
-try{
-const snapshot=await getDocs(collection(db,"jobs"));
-allJobs=snapshot.docs.map(doc=>doc.data());
-displayJobs(allJobs);
-}catch(error){
-console.error(error);
-status.textContent="Jobs load nahi hui. Firebase Rules check karein.";
+// Admin job list
+function displayManageJobs() {
+ manageJobs.replaceChildren();
+
+ allJobs.forEach(job => {
+  const card = document.createElement("div");
+  card.className = "job";
+  makeText("strong", job.title || "Job", card);
+
+  const edit = document.createElement("button");
+  edit.textContent = "Edit";
+  edit.onclick = () => {
+   editingId = job.id;
+   document.getElementById("jobTitle").value = job.title || "";
+   document.getElementById("company").value = job.company || "";
+   document.getElementById("location").value = job.location || "";
+   document.getElementById("salary").value = job.salary || "";
+   document.getElementById("description").value = job.description || "";
+   document.getElementById("applyLink").value = job.applyLink || "";
+   document.getElementById("saveButton").textContent = "Update Job";
+   document.getElementById("jobForm").scrollIntoView({behavior:"smooth"});
+  };
+  card.appendChild(edit);
+
+  const del = document.createElement("button");
+  del.textContent = "Delete";
+  del.style.background = "#c0392b";
+  del.onclick = async () => {
+   if (!isAdmin) return;
+   if (confirm("Kya aap ye job delete karna chahte hain?")) {
+    try {
+     await deleteDoc(doc(db, "jobs", job.id));
+     adminMessage.textContent = "Job deleted!";
+     await loadJobs();
+    } catch(error) {
+     alert("Delete error: " + error.message);
+    }
+   }
+  };
+  card.appendChild(del);
+  manageJobs.appendChild(card);
+ });
 }
-}
+
+window.resetJobForm = function() {
+ editingId = null;
+ document.getElementById("jobForm").reset();
+ document.getElementById("saveButton").textContent = "Add Job";
+};
+
+window.logout = async function() {
+ await signOut(auth);
+ adminMessage.textContent = "Logged out.";
+};
 
 loadJobs();
 </script>
