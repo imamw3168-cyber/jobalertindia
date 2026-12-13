@@ -1,3 +1,4 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
@@ -10,7 +11,6 @@ import {
   onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-// FIREBASE CONFIG
 const firebaseConfig = {
   apiKey: "AIzaSyCFE18WVHNwsG530dlLUa1mBIm82KWCh9Q",
   authDomain: "job-alert-india-47e81.firebaseapp.com",
@@ -71,23 +71,27 @@ async function loadJobs() {
       ...item.data()
     }));
 
-    allJobs.sort((a, b) => {
-      const da = a.createdAt?.seconds || 0;
-      const dbb = b.createdAt?.seconds || 0;
-      return dbb - da;
-    });
+    allJobs.sort((a, b) =>
+      (b.createdAt?.seconds || 0) -
+      (a.createdAt?.seconds || 0)
+    );
 
     displayJobs(allJobs);
     displayManageJobs();
 
-    if ($("totalJobs")) $("totalJobs").textContent = allJobs.length;
-    if ($("jobCount")) $("jobCount").textContent = allJobs.length;
+    if ($("totalJobs")) {
+      $("totalJobs").textContent = allJobs.length;
+    }
 
-    // Direct job URL support
+    if ($("jobCount")) {
+      $("jobCount").textContent = allJobs.length;
+    }
+
     handleCurrentPage();
 
   } catch (error) {
     console.error("Firebase error:", error);
+
     if (container) {
       container.innerHTML =
         "<p>Jobs load nahi ho paayi. Firebase settings check karein.</p>";
@@ -113,16 +117,29 @@ function displayJobs(jobs) {
       <div class="job">
         <span class="tag">${escapeHTML(job.category || "Job")}</span>
         <h3>${escapeHTML(job.jobTitle || "Job Opening")}</h3>
-        <p><strong>Company:</strong> ${escapeHTML(job.company || "Not mentioned")}</p>
-        <p><strong>Location:</strong> ${escapeHTML(job.location || "India")}</p>
-        <p><strong>Salary:</strong> ${escapeHTML(job.salary || "As per company")}</p>
-        <p><strong>Employment:</strong> ${escapeHTML(job.employmentType || "Not mentioned")}</p>
+
+        <p><strong>Company:</strong>
+        ${escapeHTML(job.company || "Not mentioned")}</p>
+
+        <p><strong>Location:</strong>
+        ${escapeHTML(job.location || "India")}</p>
+
+        <p><strong>Salary:</strong>
+        ${escapeHTML(job.salary || "As per company")}</p>
+
+        <p><strong>Employment:</strong>
+        ${escapeHTML(job.employmentType || "Not mentioned")}</p>
+
         <p>${escapeHTML(job.description || "")}</p>
-        <p><strong>Last Date:</strong> ${escapeHTML(job.validThrough || "Check notification")}</p>
+
+        <p><strong>Last Date:</strong>
+        ${escapeHTML(job.validThrough || "Check notification")}</p>
 
         ${applyURL ? `
           <a class="apply" href="${escapeHTML(applyURL)}"
-             target="_blank" rel="noopener noreferrer">Apply Now</a>
+             target="_blank" rel="noopener noreferrer">
+             Apply Now
+          </a>
         ` : ""}
 
         <button class="details-link"
@@ -136,26 +153,32 @@ function displayJobs(jobs) {
 
 // SEARCH AND FILTER
 function showFilteredJobs() {
-  const search = (getValue("searchInput") || getValue("jobSearch")).toLowerCase();
-  const category = getValue("categoryFilter") || getValue("categorySelect");
+  const search = (
+    getValue("searchInput") || getValue("jobSearch")
+  ).toLowerCase();
+
+  const category =
+    getValue("categoryFilter") || getValue("categorySelect");
 
   const filtered = allJobs.filter(job => {
     const text = [
-      job.jobTitle, job.company, job.location,
-      job.category, job.description
+      job.jobTitle,
+      job.company,
+      job.location,
+      job.category,
+      job.description
     ].join(" ").toLowerCase();
 
-    const matchesSearch = !search || text.includes(search);
-    const matchesCategory =
-      !category || category === "All" || job.category === category;
-
-    return matchesSearch && matchesCategory;
+    return (
+      (!search || text.includes(search)) &&
+      (!category || category === "All" || job.category === category)
+    );
   });
 
   displayJobs(filtered);
 }
 
-// CREATE JOB DETAILS PAGE
+// CREATE DETAILS PAGE
 function createDetailsPage() {
   let page = $("jobDetailPage");
 
@@ -163,38 +186,109 @@ function createDetailsPage() {
     page = document.createElement("main");
     page.id = "jobDetailPage";
     page.className = "container";
-    page.style.cssText = "max-width:1000px;margin:25px auto;padding:15px;";
-    document.body.insertBefore(page, document.querySelector("footer"));
+    page.style.cssText =
+      "max-width:1000px;margin:25px auto;padding:15px;";
+
+    document.body.insertBefore(
+      page,
+      document.querySelector("footer")
+    );
   }
 
   return page;
 }
 
-// JOB POSTING STRUCTURED DATA
+// SALARY STRUCTURED DATA
+function getBaseSalary(salaryText) {
+  const salary = String(salaryText || "").trim();
+
+  if (!salary) return undefined;
+
+  if (/as per company|competitive|not disclosed|negotiable|not mentioned/i.test(salary)) {
+    return undefined;
+  }
+
+  // Avoid interpreting shorthand such as 15k-20k incorrectly
+  if (/\d\s*k\b/i.test(salary)) {
+    return undefined;
+  }
+
+  const matches = [
+    ...salary.matchAll(/(?:₹|Rs\.?|INR)?\s*([\d,]+(?:\.\d+)?)/gi)
+  ];
+
+  const amounts = matches
+    .map(match => Number(match[1].replace(/,/g, "")))
+    .filter(value => Number.isFinite(value) && value > 0);
+
+  if (amounts.length === 0 || amounts.length > 2) {
+    return undefined;
+  }
+
+  const value = {
+    "@type": "QuantitativeValue"
+  };
+
+  if (amounts.length === 2) {
+    value.minValue = Math.min(...amounts);
+    value.maxValue = Math.max(...amounts);
+  } else {
+    value.value = amounts[0];
+  }
+
+  if (/per\s*month|monthly|\bpm\b|\/month/i.test(salary)) {
+    value.unitText = "MONTH";
+  } else if (/per\s*year|annual|annually|yearly|\/year/i.test(salary)) {
+    value.unitText = "YEAR";
+  } else if (/per\s*week|weekly|\/week/i.test(salary)) {
+    value.unitText = "WEEK";
+  } else if (/per\s*day|daily|\/day/i.test(salary)) {
+    value.unitText = "DAY";
+  } else if (/per\s*hour|hourly|\/hour/i.test(salary)) {
+    value.unitText = "HOUR";
+  }
+
+  return {
+    "@type": "MonetaryAmount",
+    currency: "INR",
+    value
+  };
+}
+
+// JOB POSTING SCHEMA
 function createJobSchema(job, url) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
-    "title": job.jobTitle || "Job Opening",
-    "description": job.description || job.jobTitle || "",
-    "datePosted": job.datePosted || undefined,
-    "validThrough": job.validThrough
+    title: job.jobTitle || "Job Opening",
+    description: job.description || job.jobTitle || "",
+    datePosted: job.datePosted || undefined,
+
+    validThrough: job.validThrough
       ? job.validThrough + "T23:59:00+05:30"
       : undefined,
-    "employmentType": ({
+
+    employmentType: ({
       "Full Time": "FULL_TIME",
       "Part Time": "PART_TIME",
       "Contract": "CONTRACTOR",
       "Work From Home": "TELECOMMUTE"
     })[job.employmentType] || undefined,
-    "hiringOrganization": {
+
+    hiringOrganization: {
       "@type": "Organization",
-      "name": job.company || "Company"
+      name: job.company || "Company"
     },
-    "url": url
+
+    url
   };
 
-  // Location details
+  const baseSalary = getBaseSalary(job.salary);
+
+  if (baseSalary) {
+    schema.baseSalary = baseSalary;
+  }
+
   const parts = String(job.location || "")
     .split(",")
     .map(x => x.trim())
@@ -204,35 +298,56 @@ function createJobSchema(job, url) {
   const state = job.jobState || parts[1] || "";
   const country = job.jobCountry || parts[2] || "";
 
-  if (city || state || country) {
+  if (city || state || country || job.streetAddress || job.postalCode) {
     schema.jobLocation = {
       "@type": "Place",
-      "address": {
+      address: {
         "@type": "PostalAddress",
-        ...(city ? { addressLocality: city } : {}),
-        ...(state ? { addressRegion: state } : {}),
-        ...(country ? { addressCountry: country } : {})
+
+        ...(job.streetAddress
+          ? { streetAddress: job.streetAddress }
+          : {}),
+
+        ...(city
+          ? { addressLocality: city }
+          : {}),
+
+        ...(state
+          ? { addressRegion: state }
+          : {}),
+
+        ...(job.postalCode
+          ? { postalCode: job.postalCode }
+          : {}),
+
+        ...(country
+          ? { addressCountry: country }
+          : {})
       }
     };
   }
 
   Object.keys(schema).forEach(key => {
-    if (schema[key] === undefined) delete schema[key];
+    if (schema[key] === undefined) {
+      delete schema[key];
+    }
   });
 
   return schema;
 }
 
-// SHOW FULL JOB DETAILS
+// SHOW JOB DETAILS
 function renderJobDetails(job) {
   const page = createDetailsPage();
-  const jobURL = HOME_URL + "?job=" + encodeURIComponent(job.id);
+
+  const jobURL =
+    HOME_URL + "?job=" + encodeURIComponent(job.id);
 
   const applyURL = safeURL(job.applyLink);
-
   const schema = createJobSchema(job, jobURL);
 
   let schemaTag = $("jobPostingSchema");
+
   if (!schemaTag) {
     schemaTag = document.createElement("script");
     schemaTag.id = "jobPostingSchema";
@@ -243,19 +358,23 @@ function renderJobDetails(job) {
   schemaTag.textContent = JSON.stringify(schema);
 
   document.title =
-    (job.jobTitle || "Job Opening") + " at " +
-    (job.company || "Company") + " | Job Alert India";
+    (job.jobTitle || "Job Opening") +
+    " at " + (job.company || "Company") +
+    " | Job Alert India";
 
-  let descriptionTag =
+  const descriptionTag =
     document.querySelector('meta[name="description"]');
 
   if (descriptionTag) {
-    descriptionTag.content =
+    descriptionTag.content = (
       `${job.jobTitle || "Job"} at ${job.company || ""}. ` +
-      `${job.location || "India"}. ${job.description || ""}`.slice(0, 300);
+      `${job.location || "India"}. ${job.description || ""}`
+    ).slice(0, 300);
   }
 
-  let canonical = document.querySelector('link[rel="canonical"]');
+  const canonical =
+    document.querySelector('link[rel="canonical"]');
+
   if (canonical) canonical.href = jobURL;
 
   const details = [
@@ -268,6 +387,8 @@ function renderJobDetails(job) {
     ["City", job.jobCity],
     ["State", job.jobState],
     ["Country", job.jobCountry],
+    ["Street Address", job.streetAddress],
+    ["PIN Code", job.postalCode],
     ["Date Posted", job.datePosted],
     ["Last Date", job.validThrough]
   ];
@@ -277,72 +398,93 @@ function renderJobDetails(job) {
       background:white;padding:22px;border-radius:12px;
       box-shadow:0 2px 12px rgba(0,0,0,.08);
     ">
-      <p><a href="${escapeHTML(HOME_URL)}"
-        onclick="showHome(event)">← Back to All Jobs</a></p>
 
-      <span class="tag">${escapeHTML(job.category || "Job")}</span>
+      <p>
+        <a href="${escapeHTML(HOME_URL)}"
+           onclick="showHome(event)">
+           ← Back to All Jobs
+        </a>
+      </p>
+
+      <span class="tag">
+        ${escapeHTML(job.category || "Job")}
+      </span>
 
       <h1 style="color:#173c68;margin-top:15px;">
         ${escapeHTML(job.jobTitle || "Job Opening")}
       </h1>
 
       <h3>${escapeHTML(job.company || "Company")}</h3>
-
       <hr>
 
       ${details.filter(item => item[1]).map(item => `
-        <p><strong>${escapeHTML(item[0])}:</strong>
-        ${escapeHTML(item[1])}</p>
+        <p>
+          <strong>${escapeHTML(item[0])}:</strong>
+          ${escapeHTML(item[1])}
+        </p>
       `).join("")}
 
       <h2>Job Description</h2>
+
       <div style="line-height:1.8;white-space:pre-line;">
-        ${escapeHTML(job.description || "Please check the official notification.")}
+        ${escapeHTML(
+          job.description ||
+          "Please check the official notification."
+        )}
       </div>
 
       <hr>
 
       ${applyURL ? `
-        <a class="apply" href="${escapeHTML(applyURL)}"
+        <a class="apply"
+           href="${escapeHTML(applyURL)}"
            target="_blank" rel="noopener noreferrer">
            Apply Now
         </a>
-      ` : "<p>Please check the official company notification for application details.</p>"}
+      ` : `
+        <p>Please check the official company notification for application details.</p>
+      `}
 
       <p style="margin-top:25px;">
-        <a href="${escapeHTML(HOME_URL)}" onclick="showHome(event)">
-          Browse More Jobs
+        <a href="${escapeHTML(HOME_URL)}"
+           onclick="showHome(event)">
+           Browse More Jobs
         </a>
       </p>
+
     </article>
   `;
 
   const main = document.querySelector("main.container");
   if (main) main.style.display = "none";
-  page.style.display = "block";
 
+  page.style.display = "block";
   window.scrollTo(0, 0);
 }
 
-// OPEN JOB WITH UNIQUE URL
+// OPEN JOB
 function viewJob(id) {
   const job = allJobs.find(item => item.id === id);
+
   if (!job) {
     alert("Job not found.");
     return;
   }
 
-  const url = HOME_URL + "?job=" + encodeURIComponent(id);
-  history.pushState({ jobId: id }, "", url);
+  const url =
+    HOME_URL + "?job=" + encodeURIComponent(id);
 
+  history.pushState({ jobId: id }, "", url);
   renderJobDetails(job);
 }
 
 // RETURN HOME
-function showHome(event) {
+function showHome(event, updateHistory = true) {
   if (event) event.preventDefault();
 
-  history.pushState({}, "", HOME_URL);
+  if (updateHistory) {
+    history.pushState({}, "", HOME_URL);
+  }
 
   const page = $("jobDetailPage");
   const main = document.querySelector("main.container");
@@ -350,7 +492,8 @@ function showHome(event) {
   if (page) page.style.display = "none";
   if (main) main.style.display = "";
 
-  document.title = "Job Alert India - Latest Government & Private Jobs";
+  document.title =
+    "Job Alert India - Latest Government & Private Jobs";
 
   const descriptionTag =
     document.querySelector('meta[name="description"]');
@@ -360,7 +503,9 @@ function showHome(event) {
       "Find latest Government and Private jobs in India. Search jobs by location, category and qualification.";
   }
 
-  const canonical = document.querySelector('link[rel="canonical"]');
+  const canonical =
+    document.querySelector('link[rel="canonical"]');
+
   if (canonical) canonical.href = HOME_URL;
 
   const schemaTag = $("jobPostingSchema");
@@ -369,44 +514,44 @@ function showHome(event) {
   window.scrollTo(0, 0);
 }
 
-// SUPPORT DIRECT JOB URL
+// DIRECT JOB URL
 function handleCurrentPage() {
-  const params = new URLSearchParams(location.search);
-  const jobId = params.get("job");
+  const jobId =
+    new URLSearchParams(location.search).get("job");
 
-  if (jobId) {
-    const job = allJobs.find(item => item.id === jobId);
+  if (!jobId) return;
 
-    if (job) {
-      renderJobDetails(job);
-    } else {
-      const page = createDetailsPage();
-      const main = document.querySelector("main.container");
-      if (main) main.style.display = "none";
+  const job = allJobs.find(item => item.id === jobId);
 
-      page.innerHTML = `
-        <div class="info-section">
-          <h2>Job Not Found</h2>
-          <p>This job may have been removed or is no longer available.</p>
-          <a href="${escapeHTML(HOME_URL)}" onclick="showHome(event)">
-            Back to Home
-          </a>
-        </div>
-      `;
-    }
+  if (job) {
+    renderJobDetails(job);
+  } else {
+    const page = createDetailsPage();
+    const main = document.querySelector("main.container");
+
+    if (main) main.style.display = "none";
+
+    page.innerHTML = `
+      <div class="info-section">
+        <h2>Job Not Found</h2>
+        <p>This job may have been removed or is no longer available.</p>
+        <a href="${escapeHTML(HOME_URL)}"
+           onclick="showHome(event)">Back to Home</a>
+      </div>
+    `;
   }
 }
 
 // BROWSER BACK / FORWARD
 window.addEventListener("popstate", () => {
-  const params = new URLSearchParams(location.search);
-  const jobId = params.get("job");
+  const jobId =
+    new URLSearchParams(location.search).get("job");
 
   if (jobId) {
     const job = allJobs.find(item => item.id === jobId);
     if (job) renderJobDetails(job);
   } else {
-    showHome();
+    showHome(null, false);
   }
 });
 
@@ -442,12 +587,23 @@ onAuthStateChanged(auth, user => {
 
   const isAdmin = user && user.uid === ADMIN_UID;
 
-  if (loginSection) loginSection.classList.toggle("hidden", !!isAdmin);
-  if (adminPanel) adminPanel.classList.toggle("hidden", !isAdmin);
-  if (adminArea) adminArea.classList.toggle("hidden", !isAdmin);
+  if (loginSection) {
+    loginSection.classList.toggle("hidden", !!isAdmin);
+  }
 
-  if (isAdmin) displayManageJobs();
-  else if (user) signOut(auth);
+  if (adminPanel) {
+    adminPanel.classList.toggle("hidden", !isAdmin);
+  }
+
+  if (adminArea) {
+    adminArea.classList.toggle("hidden", !isAdmin);
+  }
+
+  if (isAdmin) {
+    displayManageJobs();
+  } else if (user) {
+    signOut(auth);
+  }
 });
 
 // SAVE OR UPDATE JOB
@@ -473,11 +629,17 @@ if (jobForm) {
       description: getValue("description"),
       datePosted: getValue("datePosted"),
       employmentType: getValue("employmentType"),
+
       jobCity: getValue("jobCity"),
       jobState: getValue("jobState"),
       jobCountry: getValue("jobCountry"),
+
+      streetAddress: getValue("streetAddress"),
+      postalCode: getValue("postalCode"),
+
       validThrough: getValue("validThrough"),
       applyLink: getValue("applyLink"),
+
       updatedAt: serverTimestamp()
     };
 
@@ -488,11 +650,18 @@ if (jobForm) {
 
     try {
       if (editingJobId) {
-        await updateDoc(doc(db, "jobs", editingJobId), jobData);
+        await updateDoc(
+          doc(db, "jobs", editingJobId),
+          jobData
+        );
+
         alert("Job updated successfully!");
+
       } else {
         jobData.createdAt = serverTimestamp();
+
         await addDoc(collection(db, "jobs"), jobData);
+
         alert("Job added successfully!");
       }
 
@@ -513,9 +682,20 @@ function displayManageJobs() {
   container.innerHTML = allJobs.map(job => `
     <div class="manage-card">
       <strong>${escapeHTML(job.jobTitle || "")}</strong>
-      <p>${escapeHTML(job.company || "")} - ${escapeHTML(job.location || "")}</p>
-      <button onclick="editJob('${escapeHTML(job.id)}')">Edit</button>
-      <button class="danger" onclick="deleteJob('${escapeHTML(job.id)}')">Delete</button>
+
+      <p>
+        ${escapeHTML(job.company || "")}
+        - ${escapeHTML(job.location || "")}
+      </p>
+
+      <button onclick="editJob('${escapeHTML(job.id)}')">
+        Edit
+      </button>
+
+      <button class="danger"
+        onclick="deleteJob('${escapeHTML(job.id)}')">
+        Delete
+      </button>
     </div>
   `).join("") || "<p>No jobs added yet.</p>";
 }
@@ -528,16 +708,36 @@ function editJob(id) {
   editingJobId = id;
 
   const fields = [
-    "jobTitle", "company", "location", "category",
-    "salary", "description", "datePosted", "employmentType",
-    "jobCity", "jobState", "jobCountry", "validThrough", "applyLink"
+    "jobTitle",
+    "company",
+    "location",
+    "category",
+    "salary",
+    "description",
+    "datePosted",
+    "employmentType",
+    "jobCity",
+    "jobState",
+    "jobCountry",
+    "streetAddress",
+    "postalCode",
+    "validThrough",
+    "applyLink"
   ];
 
   fields.forEach(field => {
-    if ($(field)) $(field).value = job[field] || "";
+    if ($(field)) {
+      $(field).value = job[field] || "";
+    }
   });
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const heading = $("jobFormHeading");
+  if (heading) heading.textContent = "Edit Job";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 // DELETE JOB
@@ -549,7 +749,9 @@ async function deleteJob(id) {
     return;
   }
 
-  if (!confirm("Are you sure you want to delete this job?")) return;
+  if (!confirm("Are you sure you want to delete this job?")) {
+    return;
+  }
 
   try {
     await deleteDoc(doc(db, "jobs", id));
@@ -563,7 +765,11 @@ async function deleteJob(id) {
 // RESET FORM
 function resetJobForm() {
   if (jobForm) jobForm.reset();
+
   editingJobId = null;
+
+  const heading = $("jobFormHeading");
+  if (heading) heading.textContent = "Add New Job";
 }
 
 // LOGOUT
@@ -585,7 +791,7 @@ window.logout = logout;
 window.viewJob = viewJob;
 window.showHome = showHome;
 
-// START WEBSITE
+// SEARCH EVENTS
 if ($("searchInput")) {
   $("searchInput").addEventListener("input", showFilteredJobs);
 }
@@ -602,5 +808,5 @@ if ($("categorySelect")) {
   $("categorySelect").addEventListener("change", showFilteredJobs);
 }
 
+// START WEBSITE
 loadJobs();
-                     
